@@ -1,0 +1,133 @@
+/* Popup de intro (flyer solidario) — se carga desde promo.v1.js */
+.promo-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(560px, 92vw);
+  max-height: 92vh;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promo-dialog.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.promo-dialog::backdrop {
+  background: rgba(6, 20, 40, 0);
+  backdrop-filter: blur(0);
+  transition: background 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.promo-dialog.is-visible::backdrop {
+  background: rgba(6, 20, 40, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.promo-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #06142a;
+}
+
+.promo-card a {
+  display: block;
+  line-height: 0;
+}
+
+.promo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(92vh - 64px);
+  object-fit: contain;
+}
+
+.promo-card .promo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: #C8141B;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.promo-card .promo-cta:hover,
+.promo-card .promo-cta:focus-visible {
+  background: #a61016;
+}
+
+.promo-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #C8141B;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.promo-close:hover {
+  background: #a61016;
+  transform: rotate(90deg);
+}
+
+.promo-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .promo-dialog {
+    max-width: 88vw;
+  }
+
+  .promo-close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-dialog,
+  .promo-dialog::backdrop,
+  .promo-close {
+    transition: none;
+  }
+}
+
+.promo-dialog .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
