@@ -40,10 +40,10 @@
 /script.v2.js
   Cache-Control: public, max-age=31536000, immutable
 
-/promo.v1.js
+/promo.v2.js
   Cache-Control: public, max-age=31536000, immutable
 
-/promo.v1.css
+/promo.v2.css
   Cache-Control: public, max-age=31536000, immutable
 
 /og-image.jpg
